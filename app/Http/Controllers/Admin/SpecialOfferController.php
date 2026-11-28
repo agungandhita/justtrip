@@ -23,8 +23,10 @@ class SpecialOfferController extends Controller
         // Search functionality
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('title', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
                   ->orWhere('description', 'like', "%{$search}%");
+            });
         }
 
         // Filter by status
@@ -65,7 +67,7 @@ class SpecialOfferController extends Controller
             'title' => 'required|string|max:255|unique:special_offers,title',
             'description' => 'required|string',
             'discount_percentage' => 'required|numeric|min:0|max:100',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:10240',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
             'start_date' => 'required|date',
             'end_date' => 'required|date|after:start_date',
             'status' => 'required|in:active,inactive',
@@ -77,7 +79,10 @@ class SpecialOfferController extends Controller
         $layanan = Layanan::findOrFail($request->layanan_id);
         
         $data = $request->all();
-        $data['slug'] = Str::slug($request->title);
+        $baseSlug = Str::slug($request->title);
+        $data['slug'] = SpecialOffer::where('slug', $baseSlug)->exists()
+            ? $baseSlug . '-' . Str::lower(Str::random(5))
+            : $baseSlug;
         
         // Map form fields to database fields
         $data['valid_from'] = $request->start_date;
@@ -271,7 +276,10 @@ class SpecialOfferController extends Controller
             'terms_conditions' => 'nullable|string'
         ]);
         $data = $request->all();
-        $data['slug'] = Str::slug($request->title);
+        $baseSlug = Str::slug($request->title);
+        $data['slug'] = SpecialOffer::where('slug', $baseSlug)->exists()
+            ? $baseSlug . '-' . Str::lower(Str::random(5))
+            : $baseSlug;
         
         // Map form fields to database fields
         $data['valid_from'] = $request->start_date;

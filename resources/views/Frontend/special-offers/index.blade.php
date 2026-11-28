@@ -2,6 +2,7 @@
 
 @section('title', 'Promo Paket Wisata & Liburan Murah Hemat | JustTrip')
 @section('description', 'Dapatkan diskon promo spesial paket tour dan open trip hemat dari JustTrip. Booking sekarang sebelum kuota habis dan nikmati liburan impian lebih hemat.')
+@section('og_image', asset('image/PROMO.webp'))
 
 @section('container')
 <!-- Hero Section -->

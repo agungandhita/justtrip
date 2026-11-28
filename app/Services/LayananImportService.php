@@ -235,7 +235,9 @@ class LayananImportService
         $spreadsheet->setActiveSheetIndex(0);
 
         // Save to temporary file
-        $tempPath = tempnam(sys_get_temp_dir(), 'layanan_template_') . '.xlsx';
+        $baseTemp = tempnam(sys_get_temp_dir(), 'layanan_template_');
+        $tempPath = $baseTemp . '.xlsx';
+        @unlink($baseTemp);
         $writer = new Xlsx($spreadsheet);
         $writer->save($tempPath);
 
@@ -252,7 +254,7 @@ class LayananImportService
     {
         $reader = IOFactory::createReaderForFile($file->getPathname());
         $spreadsheet = $reader->load($file->getPathname());
-        $sheet = $spreadsheet->getActiveSheet();
+        $sheet = $spreadsheet->getSheetByName('Data Layanan') ?? $spreadsheet->getSheet(0);
 
         // -------------------------------------------------------------
         // Step 1: Extract Embedded Photos from Excel Sheet (if any)
@@ -267,10 +269,11 @@ class LayananImportService
                 if ($rowNumber) {
                     if ($drawing instanceof Drawing) {
                         $sourcePath = $drawing->getPath();
-                        if (file_exists($sourcePath)) {
-                            $ext = pathinfo($sourcePath, PATHINFO_EXTENSION) ?: 'jpg';
+                        $imageBinary = $sourcePath ? @file_get_contents($sourcePath) : false;
+                        if ($imageBinary !== false && $imageBinary !== '') {
+                            $ext = $drawing->getExtension() ?: pathinfo($sourcePath, PATHINFO_EXTENSION) ?: 'jpg';
                             $targetPath = 'layanan/destinasi/' . Str::uuid() . '.' . strtolower($ext);
-                            Storage::disk('public')->put($targetPath, file_get_contents($sourcePath));
+                            Storage::disk('public')->put($targetPath, $imageBinary);
                             $drawingsByRow[$rowNumber][] = $targetPath;
                         }
                     } elseif ($drawing instanceof MemoryDrawing) {
@@ -306,7 +309,7 @@ class LayananImportService
         $createdItems = [];
 
         for ($row = 4; $row <= $highestRow; $row++) {
-            $namaLayanan = trim((string) $sheet->getCell('A' . $row)->getValue());
+            $namaLayanan = $this->getCellString($sheet, 'A' . $row);
 
             // Skip empty rows
             if (empty($namaLayanan) || $namaLayanan === 'Nama Layanan *') {
@@ -314,35 +317,35 @@ class LayananImportService
             }
 
             // Extract cells
-            $jenisRaw = trim((string) $sheet->getCell('B' . $row)->getValue());
-            $lokasi = trim((string) $sheet->getCell('C' . $row)->getValue());
-            $deskripsi = trim((string) $sheet->getCell('D' . $row)->getValue());
-            $hargaMulai = (float) $sheet->getCell('E' . $row)->getValue();
-            $durasiHari = (int) $sheet->getCell('F' . $row)->getValue();
-            $maksOrang = (int) $sheet->getCell('G' . $row)->getValue();
-            $statusRaw = strtolower(trim((string) $sheet->getCell('H' . $row)->getValue()));
-            $startTime = trim((string) $sheet->getCell('I' . $row)->getValue());
-            $finishTime = trim((string) $sheet->getCell('J' . $row)->getValue());
-            $itineraryNote = trim((string) $sheet->getCell('K' . $row)->getValue());
-            $itineraryRaw = trim((string) $sheet->getCell('L' . $row)->getValue());
-            $includeRaw = trim((string) $sheet->getCell('M' . $row)->getValue());
-            $excludeRaw = trim((string) $sheet->getCell('N' . $row)->getValue());
-            $destinasiRaw = trim((string) $sheet->getCell('O' . $row)->getValue());
-            $pricingRaw = trim((string) $sheet->getCell('P' . $row)->getValue());
-            $fasilitasRaw = trim((string) $sheet->getCell('Q' . $row)->getValue());
-            $regTermsRaw = trim((string) $sheet->getCell('R' . $row)->getValue());
-            $cancelTermsRaw = trim((string) $sheet->getCell('S' . $row)->getValue());
-            $notRespTermsRaw = trim((string) $sheet->getCell('T' . $row)->getValue());
-            $catatanInternal = trim((string) $sheet->getCell('U' . $row)->getValue());
-            $fotoUrlRaw = trim((string) $sheet->getCell('V' . $row)->getValue());
+            $jenisRaw = $this->getCellString($sheet, 'B' . $row);
+            $lokasi = $this->getCellString($sheet, 'C' . $row);
+            $deskripsi = $this->getCellString($sheet, 'D' . $row);
+            $hargaMulai = $this->parsePriceValue($this->getCellRaw($sheet, 'E' . $row));
+            $durasiHari = (int) $this->getCellRaw($sheet, 'F' . $row);
+            $maksOrang = (int) $this->getCellRaw($sheet, 'G' . $row);
+            $statusRaw = strtolower($this->getCellString($sheet, 'H' . $row));
+            $startTime = $this->parseTimeValue($sheet, 'I' . $row);
+            $finishTime = $this->parseTimeValue($sheet, 'J' . $row);
+            $itineraryNote = $this->getCellString($sheet, 'K' . $row);
+            $itineraryRaw = $this->getCellString($sheet, 'L' . $row);
+            $includeRaw = $this->getCellString($sheet, 'M' . $row);
+            $excludeRaw = $this->getCellString($sheet, 'N' . $row);
+            $destinasiRaw = $this->getCellString($sheet, 'O' . $row);
+            $pricingRaw = $this->getCellString($sheet, 'P' . $row);
+            $fasilitasRaw = $this->getCellString($sheet, 'Q' . $row);
+            $regTermsRaw = $this->getCellString($sheet, 'R' . $row);
+            $cancelTermsRaw = $this->getCellString($sheet, 'S' . $row);
+            $notRespTermsRaw = $this->getCellString($sheet, 'T' . $row);
+            $catatanInternal = $this->getCellString($sheet, 'U' . $row);
+            $fotoUrlRaw = $this->getCellString($sheet, 'V' . $row);
             // Column W is for embedded photos (handled in Step 1)
-            $advDifficulty = trim((string) $sheet->getCell('X' . $row)->getValue());
-            $advActivity = trim((string) $sheet->getCell('Y' . $row)->getValue());
-            $advGear = trim((string) $sheet->getCell('Z' . $row)->getValue());
-            $advMeetingPoint = trim((string) $sheet->getCell('AA' . $row)->getValue());
-            $eduHargaOrang = (float) $sheet->getCell('AB' . $row)->getValue();
-            $eduHargaKelompok = (float) $sheet->getCell('AC' . $row)->getValue();
-            $eduCatatanKelompok = trim((string) $sheet->getCell('AD' . $row)->getValue());
+            $advDifficulty = $this->getCellString($sheet, 'X' . $row);
+            $advActivity = $this->getCellString($sheet, 'Y' . $row);
+            $advGear = $this->getCellString($sheet, 'Z' . $row);
+            $advMeetingPoint = $this->getCellString($sheet, 'AA' . $row);
+            $eduHargaOrang = $this->parsePriceValue($this->getCellRaw($sheet, 'AB' . $row));
+            $eduHargaKelompok = $this->parsePriceValue($this->getCellRaw($sheet, 'AC' . $row));
+            $eduCatatanKelompok = $this->getCellString($sheet, 'AD' . $row);
 
             // Basic Validation
             if (empty($lokasi)) {
@@ -425,7 +428,8 @@ class LayananImportService
                     if (empty($url)) continue;
 
                     $downloadUrl = $this->normalizeImageUrl($url);
-                    if (filter_var($downloadUrl, FILTER_VALIDATE_URL) && count($gambarPaths) < 5) {
+                    $scheme = strtolower((string) parse_url($downloadUrl, PHP_URL_SCHEME));
+                    if (in_array($scheme, ['http', 'https'], true) && filter_var($downloadUrl, FILTER_VALIDATE_URL) && count($gambarPaths) < 5) {
                         try {
                             $response = Http::timeout(10)
                                 ->withHeaders([
@@ -498,6 +502,9 @@ class LayananImportService
                 $importedCount++;
                 $createdItems[] = $item;
             } catch (\Throwable $e) {
+                foreach ($gambarPaths as $orphanPath) {
+                    Storage::disk('public')->delete($orphanPath);
+                }
                 $skippedCount++;
                 $errors[] = "Baris {$row} ({$namaLayanan}): Gagal menyimpan ke database. Error: " . $e->getMessage();
             }
@@ -591,7 +598,7 @@ class LayananImportService
             if (empty($item)) continue;
             if (str_contains($item, ':')) {
                 [$type, $price] = explode(':', $item, 2);
-                $cleanPrice = (float) preg_replace('/[^\d.]/', '', $price);
+                $cleanPrice = $this->parsePriceValue($price);
                 if (!empty(trim($type)) && $cleanPrice > 0) {
                     $options[] = [
                         'type' => trim($type),
@@ -621,5 +628,84 @@ class LayananImportService
         }
 
         return $url;
+    }
+
+    /**
+     * Read calculated cell value safely (handles formulas & RichText).
+     */
+    protected function getCellRaw($sheet, string $coordinate): mixed
+    {
+        $cell = $sheet->getCell($coordinate);
+        try {
+            return $cell->getCalculatedValue();
+        } catch (\Throwable $e) {
+            return $cell->getValue();
+        }
+    }
+
+    /**
+     * Read trimmed string from a cell.
+     */
+    protected function getCellString($sheet, string $coordinate): string
+    {
+        return trim((string) $this->getCellRaw($sheet, $coordinate));
+    }
+
+    /**
+     * Parse numeric or Indonesian-formatted Rupiah strings (e.g. "Rp 2.500.000", "2.500.000,00").
+     */
+    protected function parsePriceValue(mixed $raw): float
+    {
+        if (is_int($raw) || is_float($raw)) {
+            return (float) $raw;
+        }
+
+        $str = trim((string) $raw);
+        if ($str === '') {
+            return 0.0;
+        }
+
+        // Remove currency symbols and spaces
+        $clean = preg_replace('/[^\d.,]/', '', $str);
+        if ($clean === '' || $clean === null) {
+            return 0.0;
+        }
+
+        // If formatted with Indonesian thousand dots and optional comma decimals (e.g. "2.500.000" or "2.500.000,50")
+        if (preg_match('/^\d{1,3}(\.\d{3})+(,\d+)?$/', $clean)) {
+            $clean = str_replace('.', '', $clean);
+            $clean = str_replace(',', '.', $clean);
+        } elseif (preg_match('/^\d{1,3}(,\d{3})+(\.\d+)?$/', $clean)) {
+            // US thousand commas (e.g. "2,500,000.50")
+            $clean = str_replace(',', '', $clean);
+        } else {
+            // Single comma decimal or plain digits
+            $clean = str_replace(',', '.', $clean);
+        }
+
+        return (float) $clean;
+    }
+
+    /**
+     * Parse Excel time cell (handles numeric day-fraction serials like 0.41667 -> "10:00").
+     */
+    protected function parseTimeValue($sheet, string $coordinate): string
+    {
+        $cell = $sheet->getCell($coordinate);
+        $raw = $this->getCellRaw($sheet, $coordinate);
+
+        if ($raw === null || $raw === '') {
+            return '';
+        }
+
+        if (is_numeric($raw) && (float) $raw > 0 && (float) $raw < 1) {
+            try {
+                return \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject((float) $raw)->format('H:i');
+            } catch (\Throwable $e) {
+                // fallback to formatted value
+            }
+        }
+
+        return trim((string) $raw);
     }
 }

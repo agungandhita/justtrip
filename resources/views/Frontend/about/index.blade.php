@@ -2,6 +2,7 @@
 
 @section('title', 'Tentang JustTrip — Partner Perjalanan & Tour Organizer')
 @section('description', 'Mengenal JustTrip, partner perjalanan terpercaya sejak 2017 untuk corporate gathering, family trip, dan open trip dengan komitmen pelayanan berkualitas tinggi.')
+@section('og_image', asset('image/TENTANG-JUSTTRIP.webp'))
 
 @section('container')
 <style>

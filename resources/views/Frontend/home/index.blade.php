@@ -2,6 +2,7 @@
 
 @section('title', 'JustTrip — Paket Tour & Open Trip Terbaik di Indonesia')
 @section('description', 'Nikmati liburan seru dan hemat bersama JustTrip. Temukan paket tour wisata domestik, open trip, family gathering, dan sewa bus dengan pelayanan terbaik.')
+@section('og_image', asset('image/1-SLIDE.webp'))
 
 @section('container')
 

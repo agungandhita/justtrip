@@ -565,7 +565,7 @@ class BookingController extends Controller
     /**
      * Log booking changes for audit trail
      */
-    private function logBookingChange(Booking $booking, string $action, array $oldData = [], array $newData = [], string $notes = null)
+    private function logBookingChange(Booking $booking, string $action, array $oldData = [], array $newData = [], ?string $notes = null)
     {
         // This would typically log to a separate audit_logs table
         // For now, we'll just update the admin_notes field

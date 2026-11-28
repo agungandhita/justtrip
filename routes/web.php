@@ -30,7 +30,7 @@ Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap')
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/home', [HomeController::class, 'index'])->name('beranda');
 Route::get('/destinasi', [DestinationController::class, 'index'])->name('destinasi');
-Route::get('/paket-tour', [PackageController::class, 'index'])->name('paket-tour');
+Route::redirect('/paket-tour', '/packages', 301)->name('paket-tour');
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/packages/{slug}', [PackageController::class, 'show'])->name('packages.show');
 Route::get('/tentang-kami', [AboutController::class, 'index'])->name('tentang-kami');
@@ -85,10 +85,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('special-offers', SpecialOfferController::class, ['names' => 'special-offers']);
 
     // Subscribe Users CRUD routes
-    Route::resource('subscribe-users', SubscribeUserController::class, ['names' => 'subscribe-users']);
-
-    // Mass unsubscribe
     Route::post('subscribe-users/mass-unsubscribe', [SubscribeUserController::class, 'massUnsubscribe'])->name('subscribe-users.mass-unsubscribe');
+    Route::resource('subscribe-users', SubscribeUserController::class, ['names' => 'subscribe-users']);
 
     // Standalone Special Offers routes
     Route::get('special-offers-standalone/create', [SpecialOfferController::class, 'createStandalone'])->name('special-offers.create-standalone');
@@ -97,15 +95,15 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     // News CRUD routes
     Route::resource('news', NewsController::class);
 
-    // Gallery CRUD routes
+    // Gallery CRUD routes (specific routes before resource wildcard)
+    Route::post('galleries/cleanup-orphaned', [GalleryController::class, 'cleanupOrphanedFiles'])->name('galleries.cleanup-orphaned');
+    Route::get('galleries/storage-stats', [GalleryController::class, 'getStorageStats'])->name('galleries.storage-stats');
     Route::resource('galleries', GalleryController::class);
 
     // Additional gallery routes for image management
     Route::post('galleries/{gallery}/delete-image', [GalleryController::class, 'deleteImage'])->name('galleries.delete-image');
     Route::post('galleries/{gallery}/add-images', [GalleryController::class, 'addImages'])->name('galleries.add-images');
     Route::post('galleries/{gallery}/set-main-image', [GalleryController::class, 'setMainImage'])->name('galleries.set-main-image');
-    Route::post('galleries/cleanup-orphaned', [GalleryController::class, 'cleanupOrphanedFiles'])->name('galleries.cleanup-orphaned');
-    Route::get('galleries/storage-stats', [GalleryController::class, 'getStorageStats'])->name('galleries.storage-stats');
 
     // User Management CRUD routes
     Route::resource('users', UserController::class);
@@ -117,23 +115,23 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::resource('layanan', LayananController::class);
     Route::post('layanan/{layanan}/toggle-status', [LayananController::class, 'toggleStatus'])->name('layanan.toggle-status');
 
-    // Booking Management routes
-    Route::resource('bookings', AdminBookingController::class);
+    // Booking Management routes (specific routes before resource wildcard)
+    Route::get('bookings/statistics', [AdminBookingController::class, 'getStatistics'])->name('bookings.statistics');
+    Route::get('bookings/export', [AdminBookingController::class, 'export'])->name('bookings.export');
+    Route::resource('bookings', AdminBookingController::class)->only(['index', 'show', 'edit', 'update']);
     Route::patch('bookings/{booking}/confirm', [AdminBookingController::class, 'confirm'])->name('bookings.confirm');
     Route::patch('bookings/{booking}/reject', [AdminBookingController::class, 'reject'])->name('bookings.reject');
     Route::patch('bookings/{booking}/complete', [AdminBookingController::class, 'complete'])->name('bookings.complete');
-    Route::get('bookings/statistics', [AdminBookingController::class, 'getStatistics'])->name('bookings.statistics');
-    Route::get('bookings/export', [AdminBookingController::class, 'export'])->name('bookings.export');
 
     // Guest Booking Management routes
     Route::prefix('guest-bookings')->name('guest-bookings.')->group(function () {
         Route::get('/', [GuestBookingController::class, 'adminIndex'])->name('index');
+        Route::get('/statistics', [GuestBookingController::class, 'getStatistics'])->name('statistics');
+        Route::get('/export/excel', [GuestBookingController::class, 'exportExcel'])->name('export-excel');
         Route::get('/{guestBooking}', [GuestBookingController::class, 'adminShow'])->name('show');
         Route::patch('/{guestBooking}/status', [GuestBookingController::class, 'updateStatus'])->name('update-status');
         Route::get('/{guestBooking}/contact-whatsapp', [GuestBookingController::class, 'contactViaWhatsApp'])->name('contact-whatsapp');
         Route::post('/{guestBooking}/send-email', [GuestBookingController::class, 'sendCustomEmail'])->name('send-email');
-        Route::get('/export/excel', [GuestBookingController::class, 'exportExcel'])->name('export-excel');
-        Route::get('/statistics', [GuestBookingController::class, 'getStatistics'])->name('statistics');
     });
 
     // Payment confirmation management
@@ -194,11 +192,11 @@ Route::post('/subscribe-newsletter', [SubscribeUserController::class, 'storeFron
 
 // Admin Invoice Management
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/invoices/statistics', [InvoiceController::class, 'statistics'])->name('invoices.statistics');
     Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
     Route::get('/invoices/{invoice}', [InvoiceController::class, 'show'])->name('invoices.show');
     Route::patch('/invoices/{invoice}/regenerate', [InvoiceController::class, 'regenerate'])->name('invoices.regenerate');
     Route::post('/invoices/{invoice}/send-email', [InvoiceController::class, 'sendEmail'])->name('invoices.send-email');
-    Route::get('/invoices/statistics', [InvoiceController::class, 'statistics'])->name('invoices.statistics');
 });
 
 // Dev-only route: preview Guest Booking confirmation email without sending

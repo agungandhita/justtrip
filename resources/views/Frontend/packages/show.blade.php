@@ -770,21 +770,52 @@ document.querySelectorAll('.addon-checkbox').forEach(cb => {
 });
 </script>
 
+@push('scripts')
+@php
+    $vcName = $type === 'special_offer' ? ($package->title ?? 'Paket Promo') : ($package->nama_layanan ?? 'Paket Wisata');
+    $vcPrice = (int) ($type === 'special_offer' ? ($package->discounted_price ?? 0) : ($package->harga_mulai ?? 0));
+    $vcId = (string) ($package->slug ?? $package->id ?? '');
+@endphp
+<script>
+if (typeof fbq === 'function') {
+    fbq('track', 'ViewContent', {
+        content_name: @json($vcName),
+        content_ids: [@json($vcId)],
+        content_type: 'product',
+        value: {{ $vcPrice }},
+        currency: 'IDR'
+    });
+}
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'view_item',
+    item_id: @json($vcId),
+    item_name: @json($vcName),
+    value: {{ $vcPrice }},
+    currency: 'IDR'
+});
+</script>
+@endpush
+
 @push('schema')
-@if(isset($type) && $type === 'layanan' && isset($package))
+@if(isset($type) && in_array($type, ['layanan', 'special_offer']) && isset($package))
     @php
-        $productPrice = (string) (int) ($package->harga_mulai ?? 0);
+        $isOffer = $type === 'special_offer';
+        $productName = $isOffer ? $package->title : $package->nama_layanan;
+        $productPrice = (string) (int) ($isOffer ? ($package->discounted_price ?? 0) : ($package->harga_mulai ?? 0));
         $productImg = !empty($package->information_image)
             ? \App\Helpers\SeoHelper::absoluteUrl('/storage/' . $package->information_image)
-            : (!empty($package->gambar)
-                ? \App\Helpers\SeoHelper::absoluteUrl('/storage/' . $package->gambar)
-                : \App\Helpers\SeoHelper::absoluteUrl('/image/logo6.png'));
+            : (!empty($package->main_image)
+                ? \App\Helpers\SeoHelper::absoluteUrl('/storage/' . $package->main_image)
+                : (!empty($package->gambar)
+                    ? \App\Helpers\SeoHelper::absoluteUrl('/storage/' . $package->gambar)
+                    : \App\Helpers\SeoHelper::absoluteUrl('/image/logo6.png')));
 
         $productSchema = [
             '@context'    => 'https://schema.org',
             '@type'       => 'Product',
-            'name'        => $package->nama_layanan,
-            'description' => \Illuminate\Support\Str::limit(strip_tags($package->deskripsi ?? $package->nama_layanan), 160),
+            'name'        => $productName,
+            'description' => \Illuminate\Support\Str::limit(strip_tags($package->description ?? $package->deskripsi ?? $productName), 160),
             'image'       => $productImg,
             'brand'       => [
                 '@type' => 'Brand',

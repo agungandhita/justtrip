@@ -157,7 +157,7 @@ class SyncLembarKerjaTest extends TestCase
         $this->assertStringContainsString('<link rel="canonical" href="https://justtriptour.com/">', $homeResp->getContent());
 
         $paketResp = $this->get('/paket-tour');
-        $paketResp->assertStatus(200);
-        $this->assertStringContainsString('<link rel="canonical" href="https://justtriptour.com/packages">', $paketResp->getContent());
+        $paketResp->assertStatus(301);
+        $paketResp->assertRedirect('/packages');
     }
 }

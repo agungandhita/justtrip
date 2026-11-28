@@ -22,8 +22,10 @@ class NewsController extends Controller
         // Search functionality
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('title', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', "%{$search}%")
                   ->orWhere('content', 'like', "%{$search}%");
+            });
         }
         
         // Filter by category
@@ -68,7 +70,7 @@ class NewsController extends Controller
                 'title' => 'required|string|max:255',
                 'content' => 'required|string',
                 'category' => 'required|string|max:100',
-                'featured_image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'featured_image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'status' => 'required|in:draft,published',
                 'is_featured' => 'boolean',
                 'published_at' => 'nullable|date'

@@ -20,9 +20,11 @@ class ReviewController extends Controller
         // Search functionality
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('customer_name', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('customer_name', 'like', "%{$search}%")
                   ->orWhere('destination', 'like', "%{$search}%")
                   ->orWhere('content', 'like', "%{$search}%");
+            });
         }
         
         // Filter by status
@@ -57,7 +59,7 @@ class ReviewController extends Controller
             $validated = $request->validate([
                 'customer_name' => 'required|string|max:255',
                 'customer_position' => 'nullable|string|max:255',
-                'customer_avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'customer_avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'destination' => 'required|string|max:255',
                 'content' => 'required|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',
@@ -124,7 +126,7 @@ class ReviewController extends Controller
             $validated = $request->validate([
                 'customer_name' => 'required|string|max:255',
                 'customer_position' => 'nullable|string|max:255',
-                'customer_avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+                'customer_avatar' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
                 'destination' => 'required|string|max:255',
                 'content' => 'required|string|max:1000',
                 'rating' => 'required|integer|min:1|max:5',

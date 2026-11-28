@@ -2,6 +2,10 @@
 
 @section('title', 'Paket Tour & Wisata Indonesia Paling Lengkap | JustTrip')
 @section('description', 'Pilihan paket wisata dan liburan terbaik di Indonesia bersama JustTrip. Dapatkan itinerary lengkap, fasilitas nyaman, dan penawaran harga paling terjangkau.')
+@section('og_image', asset('img/paket.webp'))
+@if(request()->hasAny(['category', 'search', 'sort', 'page']))
+@section('robots', 'noindex,follow')
+@endif
 
 @section('container')
 <style>
@@ -65,7 +69,7 @@
             Jelajahi Dunia Bersama Jussttrip
         </span>
         <h1 class="text-3xl sm:text-5xl md:text-7xl font-black text-white mb-6 tracking-tight leading-[1.1]">
-            Temukan <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Petualangan</span><br class="hidden sm:block"> Terbaik Anda
+            Paket Tour &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">Wisata Indonesia</span>
         </h1>
         <p class="max-w-2xl mx-auto text-indigo-100/70 text-base md:text-lg font-medium mb-10 px-4">
             Pilih dari koleksi paket wisata eksklusif kami yang dirancang khusus untuk kenyamanan dan pengalaman tak terlupakan.

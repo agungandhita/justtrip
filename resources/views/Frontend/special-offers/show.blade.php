@@ -785,4 +785,26 @@ function updatePromoPricePreview() {
 }
 </script>
 
+@push('scripts')
+<script>
+if (typeof fbq === 'function') {
+    fbq('track', 'ViewContent', {
+        content_name: @json($specialOffer->title ?? 'Promo Spesial'),
+        content_ids: [@json((string) ($specialOffer->slug ?? $specialOffer->id ?? ''))],
+        content_type: 'product',
+        value: {{ (int) ($specialOffer->discounted_price ?? 0) }},
+        currency: 'IDR'
+    });
+}
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'view_item',
+    item_id: @json((string) ($specialOffer->slug ?? $specialOffer->id ?? '')),
+    item_name: @json($specialOffer->title ?? 'Promo Spesial'),
+    value: {{ (int) ($specialOffer->discounted_price ?? 0) }},
+    currency: 'IDR'
+});
+</script>
+@endpush
+
 @endsection

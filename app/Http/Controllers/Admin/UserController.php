@@ -22,8 +22,10 @@ class UserController extends Controller
         // Search functionality
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('name', 'like', "%{$search}%")
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', "%{$search}%")
                   ->orWhere('email', 'like', "%{$search}%");
+            });
         }
         
         // Filter by role
@@ -147,6 +149,11 @@ class UserController extends Controller
      */
     public function toggleStatus(User $user)
     {
+        if ($user->id === Auth::id()) {
+            Alert::error('Error', 'You cannot deactivate your own account!');
+            return redirect()->route('admin.users.index');
+        }
+
         if ($user->is_active) {
             $user->update(['is_active' => false]);
             Alert::success('Success', 'User deactivated successfully!');

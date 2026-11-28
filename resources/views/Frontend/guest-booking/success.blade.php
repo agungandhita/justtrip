@@ -210,4 +210,20 @@
     }
 }
 </style>
+@push('scripts')
+<script>
+if (typeof fbq === 'function') {
+    fbq('track', 'Lead', {
+        content_name: 'Guest Booking Success',
+        content_category: 'Booking'
+    });
+}
+window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({
+    event: 'booking_lead',
+    booking_number: @json($guestBooking->booking_number ?? '')
+});
+</script>
+@endpush
+
 @endsection

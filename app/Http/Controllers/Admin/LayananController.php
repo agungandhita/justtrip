@@ -384,6 +384,9 @@ class LayananController extends Controller
                 Storage::disk('public')->delete($image);
             }
         }
+        if ($layanan->information_image) {
+            Storage::disk('public')->delete($layanan->information_image);
+        }
 
         $layanan->delete();
 
