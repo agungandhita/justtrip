@@ -13,7 +13,7 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center py-4">
                     <div class="flex items-center">
-                        <img src="{{ asset('image/logo6.png') }}" alt="JustTrip Logo" class="w-10 h-10 mr-3">
+                        <img src="{{ asset('image/logo6.webp') }}" alt="JustTrip Logo" class="w-10 h-10 mr-3">
                         <h1 class="text-2xl font-bold text-gray-900">Profile User</h1>
                     </div>
                     <div class="flex items-center space-x-4">

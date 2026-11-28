@@ -109,7 +109,7 @@
                 <div class="relative">
                     <!-- Main High-Res Image Card -->
                     <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
-                        <img src="{{ asset('image/1.jpg') }}" 
+                        <img src="{{ asset('image/1.webp') }}" 
                              alt="Tim JustTrip memandu kegiatan gathering dan outbound" 
                              class="w-full h-[440px] sm:h-[500px] object-cover object-center transform hover:scale-105 transition-transform duration-700">
                         
@@ -394,7 +394,7 @@
             <!-- Card 1: ASITA -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
                 <div class="w-full h-28 bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-100 mb-6 group-hover:border-teal-100 transition-colors">
-                    <img src="{{ asset('img/IMG_0350.PNG') }}" 
+                    <img src="{{ asset('img/IMG_0350.webp') }}" 
                          alt="Logo ASITA - Association of the Indonesian Tours and Travel Agencies" 
                          class="h-16 w-auto max-w-[200px] object-contain crisp-img">
                 </div>
@@ -412,7 +412,7 @@
             <!-- Card 2: AITTA -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
                 <div class="w-full h-28 bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-100 mb-6 group-hover:border-teal-100 transition-colors">
-                    <img src="{{ asset('img/IMG_0351.PNG') }}" 
+                    <img src="{{ asset('img/IMG_0351.webp') }}" 
                          alt="Logo AITTA - Alliance of Indonesia Tours and Travel Agencies" 
                          class="h-14 w-auto max-w-[200px] object-contain crisp-img">
                 </div>
@@ -430,7 +430,7 @@
             <!-- Card 3: BNSP -->
             <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-teal-500/50 transition-all duration-300 flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
                 <div class="w-full h-28 bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-100 mb-6 group-hover:border-teal-100 transition-colors">
-                    <img src="{{ asset('img/IMG_0352.PNG') }}" 
+                    <img src="{{ asset('img/IMG_0352.webp') }}" 
                          alt="Logo BNSP - Badan Nasional Sertifikasi Profesi" 
                          class="h-14 w-auto max-w-[220px] object-contain crisp-img">
                 </div>

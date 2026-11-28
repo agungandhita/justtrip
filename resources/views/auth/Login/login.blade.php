@@ -28,7 +28,7 @@
     <div class="min-h-screen flex flex-col items-center justify-center py-6">
         <div class="max-w-md w-full">
             <div class="text-center mb-8">
-                <img src="{{ asset('image/logo6.png') }}" alt="JustTrip Logo" class='w-20 mx-auto mb-4' />
+                <img src="{{ asset('image/logo6.webp') }}" alt="JustTrip Logo" class='w-20 mx-auto mb-4' />
                 <p class="text-gray-600 mt-2">Selamat Datang Kembali, Traveler!</p>
                 <p class="text-gray-500 text-sm mt-1">Masuk dan lanjutkan petualangan Anda</p>
             </div>

@@ -28,7 +28,7 @@
     <div class="min-h-screen flex flex-col items-center justify-center py-12 px-4">
         <div class="max-w-xl w-full">
             <div class="text-center mb-8">
-                <img src="{{ asset('image/logo6.png') }}" alt="JustTrip Logo" class='w-20 mx-auto mb-4' />
+                <img src="{{ asset('image/logo6.webp') }}" alt="JustTrip Logo" class='w-20 mx-auto mb-4' />
                 <h1 class="text-3xl font-black text-gray-800 tracking-tight mb-2">Buat Akun Baru</h1>
                 <p class="text-gray-600 uppercase text-[10px] font-black tracking-widest">Daftar dan mulai petualanganmu bersama Justtrip</p>
             </div>

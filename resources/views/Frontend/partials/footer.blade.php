@@ -6,7 +6,7 @@
             <div class="lg:col-span-2">
                 <div class="flex items-center space-x-3 mb-6">
                     <div class="w-12 h-12 flex items-center justify-center shadow-sm">
-                        <img src="{{ asset('image/LOGO TOSCA.png') }}" alt="JustTrip Logo" class="w-10 h-10 object-contain">
+                        <img src="{{ asset('image/LOGO TOSCA.webp') }}" alt="JustTrip Logo" class="w-10 h-10 object-contain">
                     </div>
                     <div>
                         <h3 class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-transparent">Justtrip</h3>

@@ -411,10 +411,10 @@
         <div class="partner-track">
             @php
                 $partners = [
-                    'img_0353.png', 'img_0354.jpg', 'img_0355.png', 'img_0356.png',
-                    'img_0357.png', 'img_0358.jpg', 'img_0359.png', 'img_0360.png',
-                    'img_0361.png', 'img_0362.png', 'img_0363.png', 'img_0364.png',
-                    'img_0365.png', 'img_0366.png', 'img_0367.jpg', 'img_0368.jpg'
+                    'img_0353.webp', 'img_0354.webp', 'img_0355.webp', 'img_0356.webp',
+                    'img_0357.webp', 'img_0358.webp', 'img_0359.webp', 'img_0360.webp',
+                    'img_0361.webp', 'img_0362.webp', 'img_0363.webp', 'img_0364.webp',
+                    'img_0365.webp', 'img_0366.webp', 'img_0367.webp', 'img_0368.webp'
                 ];
             @endphp
             

@@ -6,7 +6,7 @@
             <div class="flex items-center">
                 <a href="{{ route('home') }}" class="flex items-center space-x-3 group">
                     <div class="flex items-center justify-center w-10 h-10 overflow-hidden">
-                        <img src="{{ asset('image/LOGO TOSCA.png') }}" alt="JustTrip Logo" class="object-contain w-10 h-10">
+                        <img src="{{ asset('image/LOGO TOSCA.webp') }}" alt="JustTrip Logo" class="object-contain w-10 h-10">
                     </div>
                     <div class="hidden sm:block">
                         <span class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-blue-900">Justtrip</span>

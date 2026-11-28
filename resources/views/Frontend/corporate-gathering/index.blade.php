@@ -12,7 +12,7 @@
 <header class="w-full bg-white/95 border-b border-gray-100 py-4 px-4 sm:px-6 sticky top-0 z-40 backdrop-blur-sm">
     <div class="max-w-5xl mx-auto flex items-center justify-between">
         <div class="flex items-center space-x-3">
-            <img src="{{ asset('image/LOGO TOSCA.png') }}" alt="JustTrip Logo" class="w-10 h-10 object-contain" width="40" height="40">
+            <img src="{{ asset('image/LOGO TOSCA.webp') }}" alt="JustTrip Logo" class="w-10 h-10 object-contain" width="40" height="40">
             <div>
                 <span class="text-xl font-bold tracking-tight text-blue-900 block leading-tight">Justtrip</span>
                 <span class="text-[11px] text-gray-500 font-medium -mt-1 block">#TripGagalMoveOn</span>
