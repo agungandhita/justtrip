@@ -412,18 +412,26 @@ class LayananController extends Controller
      */
     public function downloadTemplate(LayananImportService $importService)
     {
-        while (ob_get_level()) {
-            ob_end_clean();
+        try {
+            $tempPath = $importService->generateTemplate();
+            $filename = 'template_import_layanan_justtrip_' . date('Ymd_His') . '.xlsx';
+
+            while (ob_get_level() > 0) {
+                ob_end_clean();
+            }
+
+            return response()->download($tempPath, $filename, [
+                'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+                'Cache-Control' => 'max-age=0',
+            ])->deleteFileAfterSend(true);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Gagal generate template Excel Layanan: ' . $e->getMessage(), [
+                'exception' => $e,
+            ]);
+            Alert::error('Gagal Mengunduh Template', 'Terjadi kesalahan pada server: ' . $e->getMessage());
+            return redirect()->route('admin.layanan.index');
         }
-
-        $tempPath = $importService->generateTemplate();
-        $filename = 'template_import_layanan_justtrip_' . date('Ymd_His') . '.xlsx';
-
-        return response()->download($tempPath, $filename, [
-            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
-            'Cache-Control' => 'max-age=0',
-        ])->deleteFileAfterSend(true);
     }
 
     /**

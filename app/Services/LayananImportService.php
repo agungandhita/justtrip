@@ -234,10 +234,12 @@ class LayananImportService
         // Set active sheet back to Data Layanan
         $spreadsheet->setActiveSheetIndex(0);
 
-        // Save to temporary file
-        $baseTemp = tempnam(sys_get_temp_dir(), 'layanan_template_');
-        $tempPath = $baseTemp . '.xlsx';
-        @unlink($baseTemp);
+        // Save to writable Laravel storage temp directory (avoids cPanel open_basedir /tmp restrictions)
+        $tempDir = storage_path('app/temp');
+        if (!is_dir($tempDir)) {
+            @mkdir($tempDir, 0755, true);
+        }
+        $tempPath = $tempDir . '/layanan_template_' . Str::uuid() . '.xlsx';
         $writer = new Xlsx($spreadsheet);
         $writer->save($tempPath);
 

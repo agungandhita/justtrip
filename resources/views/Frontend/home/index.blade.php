@@ -164,7 +164,8 @@
                                             <option value="1" {{ old('participants') == '1' ? 'selected' : '' }} class="bg-blue-900">1 Orang</option>
                                             <option value="2" {{ old('participants') == '2' ? 'selected' : '' }} class="bg-blue-900">2 Orang</option>
                                             <option value="3-5" {{ old('participants') == '3-5' ? 'selected' : '' }} class="bg-blue-900">3-5 Orang</option>
-                                            <option value="6+" {{ old('participants') == '6+' ? 'selected' : '' }} class="bg-blue-900">6+ Orang</option>
+                                            <option value="6-9" {{ old('participants') == '6-9' ? 'selected' : '' }} class="bg-blue-900">6-9 Orang</option>
+                                            <option value="10+" {{ old('participants') == '10+' ? 'selected' : '' }} class="bg-blue-900">10+ Orang</option>
                                         </select>
                                         <i class="fas fa-users absolute left-4 top-1/2 -translate-y-1/2 text-orange-400 group-hover/input:scale-110 transition-transform"></i>
                                         <i class="fas fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-xs pointer-events-none"></i>
