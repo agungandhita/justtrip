@@ -145,7 +145,7 @@
                     </div>
                     <div>
                         <p class="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white/40 mb-0.5 md:mb-1">Durasi</p>
-                        <p class="text-sm md:text-lg font-bold text-white">{{ ($type === 'special_offer' ? $package->layanan->durasi_hari : $package->durasi_hari) }} Hari</p>
+                        <p class="text-sm md:text-lg font-bold text-white">{{ ($type === 'special_offer' ? ($package->layanan?->durasi_hari ?? 1) : $package->durasi_hari) }} Hari</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-3 md:gap-4">
@@ -154,7 +154,7 @@
                     </div>
                     <div>
                         <p class="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white/40 mb-0.5 md:mb-1">Kapasitas</p>
-                        <p class="text-sm md:text-lg font-bold text-white">Maks {{ ($type === 'special_offer' ? $package->layanan->maks_orang : $package->maks_orang) }} Orang</p>
+                        <p class="text-sm md:text-lg font-bold text-white">Maks {{ ($type === 'special_offer' ? ($package->layanan?->maks_orang ?? '-') : $package->maks_orang) }} Orang</p>
                     </div>
                 </div>
             </div>
